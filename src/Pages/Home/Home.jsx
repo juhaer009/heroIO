@@ -1,12 +1,20 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import mobileLogo from "../../assets/hero.png";
+import TrendingApps from "../../components/TrendingApps/TrendingApps";
 
 const Home = () => {
+  const [trendingAppsData, setTrendingAppsData] = useState([]);
+  useEffect(() => {
+    fetch("TrendingApps.json")
+      .then((res) => res.json())
+      .then((data) => setTrendingAppsData(data));
+  }, []);
   return (
     <div className="bg-[#d2d2d24d] text-gray-800">
       <section className="text-center pt-16 px-4">
         <h1 className="text-4xl md:text-5xl font-bold text-gray-900">
-          We Build <br /> <span className="text-purple-500">Productive</span> Apps
+          We Build <br /> <span className="text-purple-500">Productive</span>{" "}
+          Apps
         </h1>
         <p className="mt-4 text-gray-500 max-w-2xl mx-auto leading-relaxed">
           At HERO.IO, we craft innovative apps designed to make everyday life
@@ -69,6 +77,10 @@ const Home = () => {
           </div>
         </div>
       </section>
+
+      
+
+      <TrendingApps trendingAppsData={trendingAppsData}></TrendingApps>
     </div>
   );
 };
