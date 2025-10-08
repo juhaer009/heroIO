@@ -198,21 +198,21 @@
     ]
   },
   {
-    "image": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Twitter-logo.svg",
-    "title": "X (Twitter)",
-    "companyName": "X Corp.",
+    "image": "https://cdn-icons-png.flaticon.com/512/888/888879.png",
+    "title": "Calm",
+    "companyName": "Calm.com, Inc.",
     "id": 12,
-    "description": "X, formerly known as Twitter, is a real-time social media platform where users share thoughts, news, and updates in short posts. Follow accounts that interest you, from friends and celebrities to news organizations and thought leaders. Engage with posts through likes, reposts, quotes, and replies to join global conversations.\n\nStay informed with breaking news as it happens, trending topics, and live updates from around the world. The For You timeline uses algorithms to show you content tailored to your interests, while the Following feed displays chronological posts from accounts you follow. Spaces allows you to join or host live audio conversations.\n\nShare photos, videos, polls, and links alongside your text posts. Use hashtags to join trending conversations and make your content discoverable. Direct messages enable private conversations with individuals or groups, supporting text, photos, videos, and voice messages.\n\nVerification badges indicate authentic accounts of notable figures and organizations. Lists help you organize accounts into custom groups for easier browsing. With real-time updates and a global community, X remains the go-to platform for instant news, cultural moments, and public discourse on topics ranging from politics to entertainment.",
-    "size": 189,
-    "reviews": 8340000,
-    "ratingAvg": 3.9,
-    "downloads": 500000000,
+    "description": "Meditation, sleep, and relaxation made simple through guided sessions and sounds.",
+    "size": 60.5,
+    "reviews": 1500000,
+    "ratingAvg": 4.8,
+    "downloads": 100000000,
     "ratings": [
-      { "name": "1 star", "count": 1668000 },
-      { "name": "2 star", "count": 1417000 },
-      { "name": "3 star", "count": 1918000 },
-      { "name": "4 star", "count": 1668000 },
-      { "name": "5 star", "count": 1669000 }
+      { "name": "1 star", "count": 30000 },
+      { "name": "2 star", "count": 20000 },
+      { "name": "3 star", "count": 50000 },
+      { "name": "4 star", "count": 300000 },
+      { "name": "5 star", "count": 1120000 }
     ]
   },
   {

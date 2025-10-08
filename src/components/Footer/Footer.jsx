@@ -17,7 +17,7 @@ const Footer = () => {
                     <path d="M10 3.5L2 8v8l8 4.5 8-4.5V8l-8-4.5zM10 13L4 9.5l6-3.5 6 3.5-6 3.5z" />
                   </svg>
                 </div>
-                <span className="text-2xl font-bold">Mare.IO</span>
+                <span className="text-2xl font-bold">HERO.IO</span>
               </div>
               <p className="text-purple-100 text-sm leading-relaxed">
                 We build innovative and productive apps designed to make
@@ -238,7 +238,7 @@ const Footer = () => {
           <div className="max-w-7xl mx-auto px-6 py-6">
             <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
               <p className="text-purple-100 text-sm">
-                © 2025 Mare.IO. All rights reserved.
+                © 2025 HERO.IO. All rights reserved.
               </p>
               <div className="flex items-center space-x-6">
                 <a

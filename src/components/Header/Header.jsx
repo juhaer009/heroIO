@@ -1,6 +1,6 @@
 import React from "react";
 import logo from "../../assets/logo.png";
-import { NavLink } from "react-router";
+import { Link, NavLink } from "react-router";
 import gitLogo from "../../assets/git.png"
 import './Header.css'
 
@@ -41,10 +41,10 @@ const Header = () => {
             </li>
           </ul>
         </div>
-        <a className="btn btn-ghost text-xl text-purple-800">
+        <Link to="/" className="btn btn-ghost text-xl text-purple-800">
           {" "}
           <img className="h-14" src={logo} alt="" /> Hero.IO
-        </a>
+        </Link>
       </div>
       <div className="navbar-center hidden lg:flex">
         <ul className="menu menu-horizontal px-1 text-[16px] font-bold">
