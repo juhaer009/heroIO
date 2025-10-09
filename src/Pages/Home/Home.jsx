@@ -1,15 +1,16 @@
-import React, { Suspense, useEffect, useState } from "react";
+import React, { use } from "react";
 import mobileLogo from "../../assets/hero.png";
 import TrendingApps from "../../components/TrendingApps/TrendingApps";
 import { Link } from "react-router";
 
-const Home = () => {
-  const [trendingAppsData, setTrendingAppsData] = useState([]);
-  useEffect(() => {
-    fetch("TrendingApps.json")
-      .then((res) => res.json())
-      .then((data) => setTrendingAppsData(data));
-  }, []);
+const Home = ({trendindAppsPromise}) => {
+  // const [trendingAppsData, setTrendingAppsData] = useState([]);
+  // useEffect(() => {
+  //   fetch("TrendingApps.json")
+  //     .then((res) => res.json())
+  //     .then((data) => setTrendingAppsData(data));
+  // }, []);
+  const trendingAppsData = use(trendindAppsPromise);
   return (
     <div className="bg-[#d2d2d24d] text-gray-800">
       <section className="text-center pt-16 px-4">
@@ -78,9 +79,7 @@ const Home = () => {
           </div>
         </div>
       </section>
-      <Suspense fallback={<span>Loading.........</span>}>
         <TrendingApps trendingAppsData={trendingAppsData}></TrendingApps>
-      </Suspense>
 
       <div className="flex justify-center py-6">
         <Link
