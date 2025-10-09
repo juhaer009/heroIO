@@ -1,16 +1,25 @@
-import React, { use } from "react";
+import { useEffect, useState } from "react";
 import mobileLogo from "../../assets/hero.png";
 import TrendingApps from "../../components/TrendingApps/TrendingApps";
 import { Link } from "react-router";
 
-const Home = ({trendindAppsPromise}) => {
+const Home = () => {
   // const [trendingAppsData, setTrendingAppsData] = useState([]);
   // useEffect(() => {
   //   fetch("TrendingApps.json")
   //     .then((res) => res.json())
   //     .then((data) => setTrendingAppsData(data));
   // }, []);
-  const trendingAppsData = use(trendindAppsPromise);
+  // const trendingAppsData = useLoaderData();
+    const [trendingAppsData, setTrendingAppsData] = useState([])
+    useEffect(() => {
+      fetch("TrendingApps.json")
+        .then(res => res.json())
+        .then(data => {
+          setTrendingAppsData(data); 
+        })
+        .catch(err => console.error("Error fetching data:", err));
+    }, []);
   return (
     <div className="bg-[#d2d2d24d] text-gray-800">
       <section className="text-center pt-16 px-4">

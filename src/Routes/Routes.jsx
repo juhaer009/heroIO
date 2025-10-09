@@ -5,11 +5,7 @@ import Apps from "../Pages/Apps/Apps";
 import Home from "../Pages/Home/Home";
 import ErrorPage from "../Pages/ErrorPage/ErrorPage";
 import Installations from "../Pages/Installations/Installations";
-
-const trendindAppsPromise = fetch("TrendingApps.json").then((res) =>
-  res.json()
-);
-const allAppsPromise = fetch("AllApps.json").then((res) => res.json());
+import AppDetails from "../Pages/AppDetails/AppDetails";
 
 export const router = createBrowserRouter([
   {
@@ -20,29 +16,20 @@ export const router = createBrowserRouter([
     children: [
       {
         index: true,
-        // loader: ()=> fetch('TrendingApps.json'),
-        // Component: Home
-        element: (
-          <Suspense
-            fallback={<span className="loading loading-bars loading-xl"></span>}
-          >
-            <Home trendindAppsPromise={trendindAppsPromise}></Home>
-          </Suspense>
-        ),
+        loader: ()=> fetch('TrendingApps.json'),
+        Component: Home
       },
       {
         path: "apps",
-        // loader: ()=> fetch('AllApps.json'),
-        // Component: Apps
-        element: (
-          <Suspense
-            fallback={<span className="loading loading-bars loading-xl"></span>}
-          >
-            <Apps allAppsPromise={allAppsPromise}></Apps>
-          </Suspense>
-        ),
+        loader: ()=> fetch('AllApps.json'),
+        Component: Apps
       },
       { path: "installations", Component: Installations },
+      {
+        path: "apps/:appID",
+        // loader: () => fetch(`Allapps.json`),
+        Component: AppDetails,
+      }
     ],
   },
 ]);

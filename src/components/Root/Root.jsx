@@ -5,12 +5,14 @@ import Footer from "../Footer/Footer";
 
 const Root = () => {
   const { state } = useNavigation();
-//   console.log(state);
+  //   console.log(state);
   return (
     <div>
       <Header></Header>
       {state === "loading" ? (
-        <span className="loading loading-bars loading-xl"></span>
+        <div className="flex justify-center">
+          <span className="loading loading-bars loading-xl"></span>
+        </div>
       ) : (
         <Outlet></Outlet>
       )}
