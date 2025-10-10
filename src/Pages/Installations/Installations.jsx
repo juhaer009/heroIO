@@ -16,6 +16,19 @@ const Installations = () => {
     );
     setAppList(myInstallation);
   }, []);
+
+  const handleRemoveApp = (id) => {
+    setAppList((prev) => prev.filter((app) => app.id !== id));
+    const storedAppData = getStoredApp();
+        const convertedStoredApp = storedAppData.map((id) => parseInt(id));
+        const uninstalledApp = convertedStoredApp.filter((a) => a !== id);
+        // console.log(uninstalledApp)
+        const data = JSON.stringify(uninstalledApp);
+        // console.log(data)
+        localStorage.setItem("appList", data);
+        // onUninstall(id)
+  };
+
   return (
     <div className="bg-gray-100">
       <div className="max-w-[1600px] mx-auto p-11">
@@ -47,7 +60,7 @@ const Installations = () => {
         </div>
         <div>
           {appList.map((app) => (
-            <InstallCard key={app.id} app={app}></InstallCard>
+            <InstallCard key={app.id} app={app} onUninstall={handleRemoveApp}></InstallCard>
           ))}
         </div>
       </div>

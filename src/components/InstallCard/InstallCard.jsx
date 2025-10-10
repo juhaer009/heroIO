@@ -1,6 +1,13 @@
 import React from "react";
+import { toast } from "react-toastify";
 
-const InstallCard = ({app}) => {
+const InstallCard = ({ app, onUninstall }) => {
+
+  const handleUninstall = (id)=> {
+    onUninstall(id)
+    toast(`${app.title} got uninstalled`)
+  }
+
   return (
     <div className="bg-white rounded-lg shadow-sm p-4 max-w-4xl my-4">
       <div className="flex items-center justify-between">
@@ -8,9 +15,7 @@ const InstallCard = ({app}) => {
           <img className="w-14 h-14" src={app.image} alt="" />
 
           <div className="flex flex-col">
-            <h2 className="text-lg font-medium text-gray-900">
-              {app.title}
-            </h2>
+            <h2 className="text-lg font-medium text-gray-900">{app.title}</h2>
             <div className="flex items-center gap-3 mt-1">
               <span className="text-emerald-500 text-sm font-medium flex items-center gap-1">
                 <svg
@@ -39,8 +44,9 @@ const InstallCard = ({app}) => {
           </div>
         </div>
 
-        <button 
-        className="bg-emerald-500 hover:bg-emerald-600 text-white px-6 py-2 rounded-lg font-medium transition-colors"
+        <button
+          onClick={()=> handleUninstall(app.id)}
+          className="bg-emerald-500 hover:bg-emerald-600 text-white px-6 py-2 rounded-lg font-medium transition-colors"
         >
           Uninstall
         </button>
