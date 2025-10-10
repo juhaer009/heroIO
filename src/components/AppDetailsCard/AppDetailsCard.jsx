@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import downloadIcon from "../../assets/icon-downloads.png";
 import starIcon from "../../assets/icon-ratings.png";
 import reviewIcon from "../../assets/icon-review.png";
@@ -12,9 +12,43 @@ import {
   ResponsiveContainer,
   Cell,
 } from "recharts";
+import { addToStoredDB, getStoredApp } from "../../Utility/addToDB";
+import { toast } from "react-toastify";
 
 const AppDetailsCard = ({ targetApp }) => {
   //   console.log(targetApp)
+  const [installButtonState, setInstallButtonState] = useState(false);
+
+  const {
+    id,
+    image,
+    title,
+    companyName,
+    description,
+    downloads,
+    ratingAvg,
+    reviews,
+    size,
+  } = targetApp;
+
+  useEffect(() => {
+    const storedAppData = getStoredApp();
+    const convertedStoredApp = storedAppData.map((id) => parseInt(id));
+    // console.log(convertedStoredApp);
+    if (convertedStoredApp.includes(id)){
+      setInstallButtonState(true)
+    }
+    else{
+      setInstallButtonState(false)
+    }
+  }, []);
+
+  const handleInstalled = (id) => {
+    addToStoredDB(id);
+    setInstallButtonState(true);
+    toast(`${title} got Installed`)
+  };
+
   const chartData = [...targetApp.ratings].reverse();
   // console.log(chartData)
   const formatYAxis = (value) => {
@@ -29,16 +63,8 @@ const AppDetailsCard = ({ targetApp }) => {
     }
     return value;
   };
-  const {
-    image,
-    title,
-    companyName,
-    description,
-    downloads,
-    ratingAvg,
-    reviews,
-    size,
-  } = targetApp;
+
+  
   return (
     <div className="max-w-[1200px] mx-auto">
       <div className="flex flex-col md:flex-row justify-start items-center gap-10 p-5 border-b-2 border-gray-300">
@@ -68,8 +94,12 @@ const AppDetailsCard = ({ targetApp }) => {
               <span className="text-xl font-bold">{reviews}</span>
             </div>
           </div>
-          <button className="btn bg-green-400 p-4 rounded-xl text-white font-semibold">
-            Install Now {`(${size} MB)`}
+          <button
+            onClick={() => handleInstalled(id)}
+            disabled={installButtonState}
+            className="btn bg-green-400 p-4 rounded-xl text-white font-semibold"
+          >
+            {installButtonState ? `Installed (${size} MB)` : `Install Now (${size} MB)`}
           </button>
         </div>
       </div>
